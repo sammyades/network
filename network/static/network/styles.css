@@ -1,0 +1,21 @@
+/* Color the solid heart red when 'liked' */
+.like-btn.liked .fa-heart {
+    color: red;
+}
+
+.like-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.like-btn:active {
+    transform: scale(1.3); /* Simple "pop" animation */
+}
+
+.nav-link.active {
+    font-weight: 800 !important;
+    color: #007bff !important; /* Optional: change color to blue when active */
+    text-decoration: underline; /* Optional: add an underline */
+}

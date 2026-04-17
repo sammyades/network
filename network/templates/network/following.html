@@ -1,0 +1,42 @@
+{% extends "network/layout.html" %}
+
+{% block body %}
+
+    <h3>Posts from People You Follow</h3>
+
+    <div id="posts-container">
+        {% for post in page_obj %}
+
+            <div class="post-card border p-3 mb-2">
+                <strong><a href="{% url 'profile' post.user.id %}">{{ post.user.username }}</a></strong>
+                <div id="content-{{ post.id }}">{{ post.content }}</div>
+                <small class="text-muted">{{ post.timestamp }}</small>
+                
+                <div class="like-section mt-2">
+                    <button class="btn btn-sm" onclick="likePost('{{ post.id }}')" id="like-btn-{{ post.id }}">
+                        {% if user in post.likes.all %}
+                            <i class="fas fa-heart" style="color: red;"></i>
+                        {% else %}
+                            <i class="far fa-heart"></i>
+                        {% endif %}
+                    </button>
+                    <span id="like-count-{{ post.id }}">{{ post.likes.count }}</span>
+                </div>
+                <div class="mt-2">
+                    {% if user.is_authenticated %}
+                        {% if user == post.user %}
+                            <!-- Only authors see the Edit button -->
+                            <button class="btn btn-sm btn-outline-primary" onclick="showEditForm('{{ post.id }}')">Edit</button>
+                        {% endif %}
+                       
+                    {% endif %}
+                </div>
+            </div>
+        {% empty %}
+            <p>You are not following anyone with posts yet.</p>
+        {% endfor %}
+    </div>
+
+    {% include "network/pagination.html" %} 
+
+{% endblock %}
